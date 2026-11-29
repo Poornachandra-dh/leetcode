@@ -1,28 +1,36 @@
+
 class Solution {
     public int countSubstrings(String s) {
+
         int n = s.length();
-        int count=0;
-        for(int i=0;i<n;i++){
-            for(int j=i;j<n;j++){
-                String sub = s.substring(i,j+1);
-                if(palindrome(sub)){
+        int count = 0;
+
+        for (int i = 0; i < n; i++) {
+
+            for (int j = i; j < n; j++) {
+
+                int left = i;
+                int right = j;
+
+                boolean isPalindrome = true;
+
+                while (left < right) {
+
+                    if (s.charAt(left) != s.charAt(right)) {
+                        isPalindrome = false;
+                        break;
+                    }
+
+                    left++;
+                    right--;
+                }
+
+                if (isPalindrome) {
                     count++;
                 }
             }
         }
+
         return count;
-        
-    }
-    public boolean palindrome(String s){
-        int l=0;
-        int r=s.length()-1;
-        while(l<r){
-            if(s.charAt(l)!=s.charAt(r)){
-                return false;
-            }
-            l++;
-            r--;
-        }
-        return true ;
     }
 }
