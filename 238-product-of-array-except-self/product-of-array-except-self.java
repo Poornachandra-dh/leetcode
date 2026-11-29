@@ -1,23 +1,22 @@
 class Solution {
     public int[] productExceptSelf(int[] nums) {
+
         int n = nums.length;
-        int[] result = new int[n];
+        int[] ans = new int[n];
 
-        // Step 1: Calculate prefix products
-        result[0] = 1;
+        ans[0] = 1;
 
-        for (int i = 1; i < n; i++) {
-            result[i] = result[i - 1] * nums[i - 1];
+        for(int i = 1; i < n; i++) {
+            ans[i] = ans[i-1] * nums[i-1];
         }
 
-        // Step 2: Calculate suffix products
         int suffix = 1;
 
-        for (int i = n - 1; i >= 0; i--) {
-            result[i] *= suffix;
-            suffix *= nums[i];
+        for(int i = n-2; i >= 0; i--) {
+            suffix = suffix * nums[i+1];
+            ans[i] = ans[i] * suffix;
         }
 
-        return result;
+        return ans;
     }
 }
