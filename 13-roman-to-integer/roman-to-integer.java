@@ -1,27 +1,36 @@
 class Solution {
-    public int romanToInt(String s) {
-        int ans = 0 ; 
-        for(int i=0;i<s.length();i++){
-            int current = value(s.charAt(i));
-            if(i<s.length()-1 && current<value(s.charAt(i+1)) ){
-                ans-=current;
+
+    public int roman(String s){
+        HashMap <Character , Integer> map = new HashMap<>();
+        map.put('I', 1);
+        map.put('V', 5);
+        map.put('X', 10);
+        map.put('L', 50);
+        map.put('C', 100);
+        map.put('D', 500);
+        map.put('M', 1000);
+
+        int ans = map.get(s.charAt(s.length()-1));
+
+        for(int i=s.length()-2;i>=0;i--){
+            if(map.get(s.charAt(i))>=map.get(s.charAt(i+1))){
+                ans+=map.get(s.charAt(i));
             }
             else{
-                ans+=current ; 
+                ans-=map.get(s.charAt(i));
             }
-
         }
-        return ans;
-        
-    }
-    public int value(char ch){
-        if(ch=='I') return 1;
-        if(ch=='V') return 5;
-        if(ch=='X') return 10;
-        if(ch=='L') return 50;
-        if(ch=='C') return 100;
-        if(ch=='D') return 500;
+        return ans ;
 
-        return 1000;
     }
+    public int romanToInt(String s) {
+        return roman(s);
+        
+
+        
+
+
+        
+    
+}
 }
